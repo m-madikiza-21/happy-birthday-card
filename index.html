@@ -123,8 +123,8 @@
         /* 5-Lily Bouquet Blooming Animation */
         .bouquet-stage {
             position: relative;
-            width: 300px;
-            height: 280px;
+            width: 320px;
+            height: 300px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -137,80 +137,84 @@
             overflow: visible;
         }
 
-        /* Stem & Leaf Draw Animation */
+        /* Curved Stems Draw Animation */
         .lily-stem {
-            stroke-dasharray: 240;
-            stroke-dashoffset: 240;
+            stroke-dasharray: 260;
+            stroke-dashoffset: 260;
             transition: stroke-dashoffset 1.1s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .bouquet-stage.blooming .lily-stem {
             stroke-dashoffset: 0;
         }
 
+        /* Stem Leaves */
+        .stem-leaf {
+            opacity: 0;
+            transform: scale(0.1);
+            transition: opacity 0.5s ease, transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .bouquet-stage.blooming .stem-leaf {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .bouquet-stage.blooming .leaf-1 { transition-delay: 0.45s; }
+        .bouquet-stage.blooming .leaf-2 { transition-delay: 0.55s; }
+        .bouquet-stage.blooming .leaf-3 { transition-delay: 0.65s; }
+        .bouquet-stage.blooming .leaf-4 { transition-delay: 0.75s; }
+        .bouquet-stage.blooming .leaf-5 { transition-delay: 0.85s; }
+        .bouquet-stage.blooming .leaf-6 { transition-delay: 0.95s; }
+
+        /* Bouquet Wrap & Ribbon */
         .bouquet-wrap {
             opacity: 0;
-            transform: translateY(14px) scale(0.94);
-            transform-origin: center bottom;
-            transition: opacity 0.8s ease 0.45s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
+            transform: translateY(12px);
+            transition: opacity 0.7s ease 0.35s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
         }
         .bouquet-stage.blooming .bouquet-wrap {
             opacity: 1;
-            transform: translateY(0) scale(1);
+            transform: translateY(0);
         }
 
         .bouquet-ribbon {
             opacity: 0;
-            transform: scale(0.7);
-            transform-box: fill-box;
-            transform-origin: center;
-            transition: opacity 0.5s ease 0.95s, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.95s;
+            transition: opacity 0.6s ease 0.85s;
         }
         .bouquet-stage.blooming .bouquet-ribbon {
             opacity: 1;
-            transform: scale(1);
         }
 
-        /* Individual Lily Heads */
-        .lily-head {
+        /* Lily Bloom Groups (centered at local 0,0) */
+        .lily-bloom {
             opacity: 0;
-            transform: scale(0.08) rotate(-18deg);
-            transform-box: fill-box;
-            transform-origin: center;
-            transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease;
+            transform: scale(0.05) rotate(-15deg);
+            transition: opacity 0.45s ease, transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
-        .bouquet-stage.blooming .lily-1 { opacity: 1; transform: scale(1) rotate(0deg); transition-delay: 0.75s; }
-        .bouquet-stage.blooming .lily-2 { opacity: 1; transform: scale(0.92) rotate(-18deg); transition-delay: 0.95s; }
-        .bouquet-stage.blooming .lily-3 { opacity: 1; transform: scale(0.92) rotate(18deg); transition-delay: 1.05s; }
-        .bouquet-stage.blooming .lily-4 { opacity: 1; transform: scale(0.84) rotate(-32deg); transition-delay: 1.2s; }
-        .bouquet-stage.blooming .lily-5 { opacity: 1; transform: scale(0.84) rotate(32deg); transition-delay: 1.3s; }
-
-        /* Lily Petals Opening Outward */
-        .lily-petal {
-            transform-box: fill-box;
-            transform-origin: 50% 85%;
-            transform: scale(0.35);
-            transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+        .bouquet-stage.blooming .lily-slot-1 .lily-bloom {
+            opacity: 1;
+            transform: scale(1) rotate(0deg);
+            transition-delay: 0.75s;
         }
-        .bouquet-stage.blooming .lily-1 .lily-petal { transform: scale(1); transition-delay: 0.85s; }
-        .bouquet-stage.blooming .lily-2 .lily-petal { transform: scale(1); transition-delay: 1.05s; }
-        .bouquet-stage.blooming .lily-3 .lily-petal { transform: scale(1); transition-delay: 1.15s; }
-        .bouquet-stage.blooming .lily-4 .lily-petal { transform: scale(1); transition-delay: 1.3s; }
-        .bouquet-stage.blooming .lily-5 .lily-petal { transform: scale(1); transition-delay: 1.4s; }
-
-        /* Stamens & Center */
-        .lily-stamens {
-            opacity: 0;
-            transform: scale(0.2);
-            transform-box: fill-box;
-            transform-origin: center;
-            transition: opacity 0.5s ease, transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+        .bouquet-stage.blooming .lily-slot-2 .lily-bloom {
+            opacity: 1;
+            transform: scale(0.9) rotate(-18deg);
+            transition-delay: 0.95s;
         }
-        .bouquet-stage.blooming .lily-1 .lily-stamens { opacity: 1; transform: scale(1); transition-delay: 1.25s; }
-        .bouquet-stage.blooming .lily-2 .lily-stamens { opacity: 1; transform: scale(1); transition-delay: 1.4s; }
-        .bouquet-stage.blooming .lily-3 .lily-stamens { opacity: 1; transform: scale(1); transition-delay: 1.5s; }
-        .bouquet-stage.blooming .lily-4 .lily-stamens { opacity: 1; transform: scale(1); transition-delay: 1.65s; }
-        .bouquet-stage.blooming .lily-5 .lily-stamens { opacity: 1; transform: scale(1); transition-delay: 1.75s; }
+        .bouquet-stage.blooming .lily-slot-3 .lily-bloom {
+            opacity: 1;
+            transform: scale(0.9) rotate(18deg);
+            transition-delay: 1.05s;
+        }
+        .bouquet-stage.blooming .lily-slot-4 .lily-bloom {
+            opacity: 1;
+            transform: scale(0.82) rotate(-30deg);
+            transition-delay: 1.2s;
+        }
+        .bouquet-stage.blooming .lily-slot-5 .lily-bloom {
+            opacity: 1;
+            transform: scale(0.82) rotate(30deg);
+            transition-delay: 1.3s;
+        }
 
         /* Custom Scrollbar */
         ::-webkit-scrollbar {
@@ -315,95 +319,130 @@
             <!-- 5-LILY BOUQUET BLOOMING ANIMATION SECTION -->
             <section class="w-full max-w-md glass-card rounded-3xl p-8 shadow-xl text-center flex flex-col items-center">
                 <h2 class="font-handwriting text-4xl text-deepBurgundy font-bold mb-1">A Lily Bouquet For You 💐</h2>
-                <p id="bouquet-hint" class="text-xs text-burgundyMedium font-cute mb-4">Tap the bouquet to watch the lilies bloom again</p>
+                <p class="text-xs text-burgundyMedium font-cute mb-4">Tap the bouquet to watch the lilies bloom again</p>
 
                 <div id="flower-container" class="bouquet-stage cursor-pointer my-1" onclick="rebloomFlower()" title="Click to replay bloom">
-                    <svg class="bouquet-svg" viewBox="0 0 300 280" xmlns="http://www.w3.org/2000/svg">
+                    <svg class="bouquet-svg" viewBox="0 0 320 300" xmlns="http://www.w3.org/2000/svg">
                         <defs>
-                            <linearGradient id="lilyPetalGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <linearGradient id="lilyOuterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
                                 <stop offset="0%" stop-color="#ff758f" />
                                 <stop offset="55%" stop-color="#b5173b" />
                                 <stop offset="100%" stop-color="#590d22" />
                             </linearGradient>
-                            <linearGradient id="lilyInnerGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                                <stop offset="0%" stop-color="#ffccd5" />
+                            <linearGradient id="lilyCenterPetalGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#ffe5ec" />
                                 <stop offset="45%" stop-color="#c9184a" />
                                 <stop offset="100%" stop-color="#6b0f1a" />
+                            </linearGradient>
+                            <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#40916c" />
+                                <stop offset="100%" stop-color="#1b4332" />
                             </linearGradient>
                             <linearGradient id="wrapGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                                 <stop offset="0%" stop-color="#f9ebea" />
                                 <stop offset="100%" stop-color="#e0a3ab" />
                             </linearGradient>
+
+                            <!-- Single Lily Flower Centered at (0, 0) -->
+                            <g id="single-lily">
+                                <!-- Top Petal -->
+                                <path d="M0 0 C-12 -14, -10 -36, 0 -46 C10 -36, 12 -14, 0 0 Z" fill="url(#lilyCenterPetalGrad)" stroke="#590d22" stroke-width="1" />
+                                <!-- Top-Right Petal -->
+                                <path d="M0 0 C-2 -18, 14 -32, 29 -32 C24 -16, 12 -5, 0 0 Z" fill="url(#lilyOuterGrad)" stroke="#590d22" stroke-width="1" />
+                                <!-- Bottom-Right Petal -->
+                                <path d="M0 0 C12 -5, 29 4, 36 19 C20 20, 7 12, 0 0 Z" fill="url(#lilyOuterGrad)" stroke="#590d22" stroke-width="1" />
+                                <!-- Bottom Petal -->
+                                <path d="M0 0 C10 12, 10 30, 0 39 C-10 30, -10 12, 0 0 Z" fill="url(#lilyOuterGrad)" stroke="#590d22" stroke-width="1" />
+                                <!-- Bottom-Left Petal -->
+                                <path d="M0 0 C-7 12, -20 20, -36 19 C-29 4, -12 -5, 0 0 Z" fill="url(#lilyOuterGrad)" stroke="#590d22" stroke-width="1" />
+                                <!-- Top-Left Petal -->
+                                <path d="M0 0 C-12 -5, -24 -16, -29 -32 C-14 -32, 2 -18, 0 0 Z" fill="url(#lilyOuterGrad)" stroke="#590d22" stroke-width="1" />
+
+                                <!-- Stamens -->
+                                <g stroke="#ffd166" stroke-width="1.6" stroke-linecap="round">
+                                    <line x1="0" y1="0" x2="0" y2="-20" />
+                                    <line x1="0" y1="0" x2="17" y2="-12" />
+                                    <line x1="0" y1="0" x2="17" y2="12" />
+                                    <line x1="0" y1="0" x2="-17" y2="12" />
+                                    <line x1="0" y1="0" x2="-17" y2="-12" />
+                                </g>
+                                <!-- Pollen Tips -->
+                                <g fill="#d97706">
+                                    <circle cx="0" cy="-21" r="2.3" />
+                                    <circle cx="18" cy="-12.5" r="2.3" />
+                                    <circle cx="18" cy="12.5" r="2.3" />
+                                    <circle cx="-18" cy="12.5" r="2.3" />
+                                    <circle cx="-18" cy="-12.5" r="2.3" />
+                                </g>
+                                <!-- Center -->
+                                <circle cx="0" cy="0" r="4.2" fill="#ffd166" />
+                            </g>
                         </defs>
 
-                        <!-- Stems -->
-                        <g fill="none" stroke="#2d6a4f" stroke-width="4" stroke-linecap="round">
-                            <path class="lily-stem" d="M150 245 Q150 165 150 82" />
-                            <path class="lily-stem" d="M150 245 Q122 175 96 105" />
-                            <path class="lily-stem" d="M150 245 Q178 175 204 105" />
-                            <path class="lily-stem" d="M150 245 Q102 190 62 142" />
-                            <path class="lily-stem" d="M150 245 Q198 190 238 142" />
+                        <!-- 5 Curved Stems -->
+                        <g fill="none" stroke="#2d6a4f" stroke-width="3.6" stroke-linecap="round">
+                            <!-- Center stem -->
+                            <path class="lily-stem" d="M160 258 Q152 175 160 86" />
+                            <!-- Inner left curved stem -->
+                            <path class="lily-stem" d="M160 258 Q112 185 104 114" />
+                            <!-- Inner right curved stem -->
+                            <path class="lily-stem" d="M160 258 Q208 185 216 114" />
+                            <!-- Outer left curved stem -->
+                            <path class="lily-stem" d="M160 258 Q84 202 64 152" />
+                            <!-- Outer right curved stem -->
+                            <path class="lily-stem" d="M160 258 Q236 202 256 152" />
+                        </g>
+
+                        <!-- Leaves Along the Curved Stems -->
+                        <g fill="url(#leafGrad)" stroke="#1b4332" stroke-width="1">
+                            <path class="stem-leaf leaf-1" style="transform-origin: 126px 176px;" d="M126 176 C106 164, 96 172, 102 184 C108 190, 120 184, 126 176 Z" />
+                            <path class="stem-leaf leaf-2" style="transform-origin: 194px 176px;" d="M194 176 C214 164, 224 172, 218 184 C212 190, 200 184, 194 176 Z" />
+                            <path class="stem-leaf leaf-3" style="transform-origin: 156px 152px;" d="M156 152 C136 138, 128 146, 134 158 C140 163, 150 158, 156 152 Z" />
+                            <path class="stem-leaf leaf-4" style="transform-origin: 162px 134px;" d="M162 134 C182 120, 190 128, 184 140 C178 145, 168 140, 162 134 Z" />
+                            <path class="stem-leaf leaf-5" style="transform-origin: 90px 194px;" d="M90 194 C70 188, 64 198, 72 206 C79 209, 86 202, 90 194 Z" />
+                            <path class="stem-leaf leaf-6" style="transform-origin: 230px 194px;" d="M230 194 C250 188, 256 198, 248 206 C241 209, 234 202, 230 194 Z" />
                         </g>
 
                         <!-- Bouquet Paper Wrap -->
                         <g class="bouquet-wrap">
-                            <polygon points="92,165 208,165 172,258 128,258" fill="url(#wrapGrad)" stroke="#c98a93" stroke-width="1.5" />
-                            <polygon points="104,165 150,235 196,165" fill="#fff5f6" opacity="0.65" />
+                            <polygon points="96,184 224,184 184,274 136,274" fill="url(#wrapGrad)" stroke="#c98a93" stroke-width="1.5" />
+                            <polygon points="109,184 160,252 211,184" fill="#fff5f6" opacity="0.7" />
                         </g>
 
                         <!-- Ribbon Bow -->
                         <g class="bouquet-ribbon">
-                            <rect x="126" y="194" width="48" height="10" rx="5" fill="#6b0f1a" />
-                            <path d="M150 199 C136 184, 122 190, 134 202 C140 207, 146 203, 150 199 Z" fill="#9e2a3b" />
-                            <path d="M150 199 C164 184, 178 190, 166 202 C160 207, 154 203, 150 199 Z" fill="#9e2a3b" />
-                            <circle cx="150" cy="199" r="5" fill="#ffd166" />
+                            <rect x="134" y="212" width="52" height="10" rx="5" fill="#6b0f1a" />
+                            <path d="M160 217 C145 201, 130 208, 143 220 C149 225, 156 221, 160 217 Z" fill="#9e2a3b" />
+                            <path d="M160 217 C175 201, 190 208, 177 220 C171 225, 164 221, 160 217 Z" fill="#9e2a3b" />
+                            <circle cx="160" cy="217" r="5" fill="#ffd166" />
                         </g>
 
-                        <!-- Reusable Lily Symbol -->
-                        <g id="lily-template" class="hidden">
-                            <!-- 6 Star-shaped Lily Petals -->
-                            <g class="lily-petal">
-                                <!-- Top -->
-                                <path d="M0 0 C-14 -16, -12 -42, 0 -54 C12 -42, 14 -16, 0 0 Z" fill="url(#lilyInnerGrad)" stroke="#6b0f1a" stroke-width="1" />
-                                <!-- Top-Right -->
-                                <path d="M0 0 C-2 -20, 16 -38, 34 -38 C28 -20, 14 -6, 0 0 Z" fill="url(#lilyPetalGrad)" stroke="#590d22" stroke-width="1" />
-                                <!-- Bottom-Right -->
-                                <path d="M0 0 C14 -6, 34 4, 42 22 C24 24, 8 14, 0 0 Z" fill="url(#lilyPetalGrad)" stroke="#590d22" stroke-width="1" />
-                                <!-- Bottom -->
-                                <path d="M0 0 C12 14, 12 36, 0 46 C-12 36, -12 14, 0 0 Z" fill="url(#lilyPetalGrad)" stroke="#590d22" stroke-width="1" />
-                                <!-- Bottom-Left -->
-                                <path d="M0 0 C-8 14, -24 24, -42 22 C-34 4, -14 -6, 0 0 Z" fill="url(#lilyPetalGrad)" stroke="#590d22" stroke-width="1" />
-                                <!-- Top-Left -->
-                                <path d="M0 0 C-14 -6, -28 -20, -34 -38 C-16 -38, 2 -20, 0 0 Z" fill="url(#lilyPetalGrad)" stroke="#590d22" stroke-width="1" />
-                            </g>
-
-                            <!-- Lily Stamens & Pollen Tips -->
-                            <g class="lily-stamens">
-                                <line x1="0" y1="0" x2="0" y2="-24" stroke="#ffd166" stroke-width="1.8" stroke-linecap="round" />
-                                <ellipse cx="0" cy="-26" rx="3.2" ry="2" fill="#d97706" />
-
-                                <line x1="0" y1="0" x2="20" y2="-14" stroke="#ffd166" stroke-width="1.8" stroke-linecap="round" />
-                                <ellipse cx="22" cy="-15" rx="3.2" ry="2" transform="rotate(30 22 -15)" fill="#d97706" />
-
-                                <line x1="0" y1="0" x2="20" y2="14" stroke="#ffd166" stroke-width="1.8" stroke-linecap="round" />
-                                <ellipse cx="22" cy="15" rx="3.2" ry="2" transform="rotate(-30 22 15)" fill="#d97706" />
-
-                                <line x1="0" y1="0" x2="-20" y2="14" stroke="#ffd166" stroke-width="1.8" stroke-linecap="round" />
-                                <ellipse cx="-22" cy="15" rx="3.2" ry="2" transform="rotate(30 -22 15)" fill="#d97706" />
-
-                                <line x1="0" y1="0" x2="-20" y2="-14" stroke="#ffd166" stroke-width="1.8" stroke-linecap="round" />
-                                <ellipse cx="-22" cy="-15" rx="3.2" ry="2" transform="rotate(-30 -22 -15)" fill="#d97706" />
-
-                                <circle cx="0" cy="0" r="4.5" fill="#ffd166" />
+                        <!-- 5 Lily Heads Anchored Directly to the End of Each Curved Stem -->
+                        <g class="lily-slot-4" transform="translate(64, 152)">
+                            <g class="lily-bloom" style="transform-origin: 0px 0px;">
+                                <use href="#single-lily" />
                             </g>
                         </g>
-
-                        <!-- 5 Positioned Lilies in Bouquet -->
-                        <g class="lily-head lily-4" transform="translate(62, 138)"></g>
-                        <g class="lily-head lily-5" transform="translate(238, 138)"></g>
-                        <g class="lily-head lily-2" transform="translate(98, 102)"></g>
-                        <g class="lily-head lily-3" transform="translate(202, 102)"></g>
-                        <g class="lily-head lily-1" transform="translate(150, 78)"></g>
+                        <g class="lily-slot-5" transform="translate(256, 152)">
+                            <g class="lily-bloom" style="transform-origin: 0px 0px;">
+                                <use href="#single-lily" />
+                            </g>
+                        </g>
+                        <g class="lily-slot-2" transform="translate(104, 114)">
+                            <g class="lily-bloom" style="transform-origin: 0px 0px;">
+                                <use href="#single-lily" />
+                            </g>
+                        </g>
+                        <g class="lily-slot-3" transform="translate(216, 114)">
+                            <g class="lily-bloom" style="transform-origin: 0px 0px;">
+                                <use href="#single-lily" />
+                            </g>
+                        </g>
+                        <g class="lily-slot-1" transform="translate(160, 86)">
+                            <g class="lily-bloom" style="transform-origin: 0px 0px;">
+                                <use href="#single-lily" />
+                            </g>
+                        </g>
                     </svg>
                 </div>
             </section>
@@ -438,20 +477,6 @@
 
     <!-- JAVASCRIPT LOGIC -->
     <script>
-        /* --- POPULATE 5 LILIES FROM TEMPLATE --- */
-        function hydrateLilies() {
-            const template = document.getElementById('lily-template');
-            if (!template) return;
-            document.querySelectorAll('.lily-head').forEach(head => {
-                if (head.children.length === 0) {
-                    Array.from(template.children).forEach(child => {
-                        head.appendChild(child.cloneNode(true));
-                    });
-                }
-            });
-        }
-        hydrateLilies();
-
         /* --- 1. ENVELOPE OPENING EVENT --- */
         const envelope = document.getElementById('birthday-envelope');
         const envelopeSection = document.getElementById('envelope-section');
@@ -474,113 +499,4 @@
                 setTimeout(() => {
                     revealedContent.classList.remove('opacity-0');
                     revealedContent.classList.add('opacity-100');
-                    flowerContainer.classList.add('blooming');
-                }, 50);
-            }, 800);
-        });
-
-        /* --- 2. RE-TRIGGER 5-LILY BOUQUET BLOOM --- */
-        let isReblooming = false;
-        function rebloomFlower() {
-            if (isReblooming) return;
-            isReblooming = true;
-
-            // Temporarily disable transitions so elements snap back to closed state immediately
-            flowerContainer.style.setProperty('--transition-mode', 'none');
-            const animatedEls = flowerContainer.querySelectorAll('.lily-stem, .bouquet-wrap, .bouquet-ribbon, .lily-head, .lily-petal, .lily-stamens');
-            animatedEls.forEach(el => {
-                el.style.transition = 'none';
-            });
-
-            flowerContainer.classList.remove('blooming');
-            // Force browser reflow
-            void flowerContainer.offsetWidth;
-
-            // Restore transitions and trigger bloom on next frame
-            requestAnimationFrame(() => {
-                animatedEls.forEach(el => {
-                    el.style.transition = '';
-                });
-                requestAnimationFrame(() => {
-                    flowerContainer.classList.add('blooming');
-                    setTimeout(() => {
-                        isReblooming = false;
-                    }, 1800);
-                });
-            });
-        }
-
-        /* --- 3. CAKE CANDLE BLOW-OUT LOGIC --- */
-        let candlesBlown = false;
-
-        function blowOutCandles() {
-            if (candlesBlown) return;
-            
-            const flames = [
-                document.getElementById('flame-1'),
-                document.getElementById('flame-2'),
-                document.getElementById('flame-3')
-            ];
-
-            flames.forEach(flame => {
-                flame.style.display = 'none';
-            });
-
-            candlesBlown = true;
-            document.getElementById('wish-status').textContent = "🎉 Your wish has been sent to the universe! ✨";
-            document.getElementById('blow-btn').innerHTML = '<i class="fas fa-check mr-2"></i>Wish Made!';
-            document.getElementById('blow-btn').classList.replace('bg-deepBurgundy', 'bg-emerald-700');
-
-            const duration = 3 * 1000;
-            const end = Date.now() + duration;
-
-            (function frame() {
-                confetti({
-                    particleCount: 5,
-                    angle: 60,
-                    spread: 55,
-                    origin: { x: 0 },
-                    colors: ['#6B0F1A', '#9E2A3B', '#E0A3AB', '#F2D5D8', '#FFD700']
-                });
-                confetti({
-                    particleCount: 5,
-                    angle: 120,
-                    spread: 55,
-                    origin: { x: 1 },
-                    colors: ['#6B0F1A', '#9E2A3B', '#E0A3AB', '#F2D5D8', '#FFD700']
-                });
-
-                if (Date.now() < end) {
-                    requestAnimationFrame(frame);
-                }
-            })();
-        }
-
-        /* --- 4. FLOATING BACKGROUND PARTICLES --- */
-        function createFloatingParticles() {
-            const container = document.getElementById('bg-particles');
-            const icons = ['fa-heart', 'fa-sparkles', 'fa-star'];
-            const colors = ['#E0A3AB', '#9E2A3B', '#F2D5D8', '#6B0F1A', '#FDE047'];
-
-            for (let i = 0; i < 20; i++) {
-                const particle = document.createElement('i');
-                const randomIcon = icons[Math.floor(Math.random() * icons.length)];
-                
-                particle.className = `fas ${randomIcon} absolute opacity-35`;
-                particle.style.left = `${Math.random() * 100}%`;
-                particle.style.top = `${Math.random() * 100}%`;
-                particle.style.fontSize = `${Math.random() * 18 + 10}px`;
-                particle.style.color = colors[Math.floor(Math.random() * colors.length)];
-                particle.style.animation = `float ${Math.random() * 3 + 3}s ease-in-out infinite`;
-                particle.style.animationDelay = `${Math.random() * 2}s`;
-
-                container.appendChild(particle);
-            }
-        }
-
-        window.onload = () => {
-            createFloatingParticles();
-        };
-    </script>
-</body>
-</html>
+                    flower
